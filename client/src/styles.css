@@ -1243,7 +1243,7 @@ input[type='date'].field {
   line-height: 1.6;
 }
 
-/* ---------- Buffy dock and chat ---------- */
+/* ---------- Nova dock and chat ---------- */
 .dock {
   position: fixed;
   right: 24px;
@@ -1402,7 +1402,7 @@ input[type='date'].field {
   border-bottom-right-radius: 6px;
   font-weight: 500;
 }
-.msg.buffy {
+.msg.nova {
   align-self: flex-start;
   background: var(--card-2);
   border: 1px solid var(--border);
