@@ -1,9 +1,9 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
-// The dev server proxies /api to the local Buffy server so the browser only
+// The dev server proxies /api to the local Nova server so the browser only
 // ever talks to its own origin. In production the server (or worker) serves
-// both the built client and /api/buffy.
+// both the built client and /api/nova.
 export default defineConfig({
   plugins: [react()],
   server: {

@@ -26,7 +26,7 @@ function canonicalArea(a: string): Area | undefined {
   return AREAS.find((x) => x.toLowerCase() === norm(a));
 }
 
-/** The single action layer. UI buttons and Buffy both go through this. */
+/** The single action layer. UI buttons and Nova both go through this. */
 export function applyAction(profile: Profile, action: Action): Profile {
   const p = clone(profile);
   switch (action.type) {
@@ -251,7 +251,7 @@ export function applyActions(profile: Profile, actions: Action[]): Profile {
   return actions.reduce((p, a) => applyAction(p, a), profile);
 }
 
-/* ---------- read helpers shared by the UI and Buffy ---------- */
+/* ---------- read helpers shared by the UI and Nova ---------- */
 
 export function dayOf(p: Profile, key: string): Day {
   return p.days[key] || {};
@@ -279,6 +279,7 @@ export function loggedDates(p: Profile): Set<string> {
 export function streaks(p: Profile, today = todayKey()): { current: number; best: number } {
   const logged = loggedDates(p);
   const slips = new Set(p.slipDates);
+  // best streak across all logged days
   let best = 0;
   let run = 0;
   const all = [...new Set([...logged, ...slips])].sort();
@@ -294,6 +295,7 @@ export function streaks(p: Profile, today = todayKey()): { current: number; best
       cursor = addDays(cursor, 1);
     }
   }
+  // current streak: today or yesterday must be logged, no gap and no slip
   let current = 0;
   let c = logged.has(today) && !slips.has(today) ? today : addDays(today, -1);
   if (logged.has(c) && !slips.has(c)) {

@@ -2,7 +2,7 @@
   "name": "nova",
   "version": "1.0.0",
   "private": true,
-  "description": "Nova is a free, open-source student growth app with Buffy, an AI assistant that runs the app.",
+  "description": "Nova is a free, open-source student growth app with a built-in assistant that runs the app.",
   "license": "MIT",
   "workspaces": [
     "client",

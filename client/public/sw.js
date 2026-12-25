@@ -1,5 +1,5 @@
 /* Nova service worker: caches the app shell and static assets for offline use. */
-const CACHE = 'nova-shell-v1';
+const CACHE = 'nova-shell-v2';
 const CORE = [
   '/',
   '/index.html',
@@ -36,7 +36,7 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
-  // Buffy chat always goes to the network; offline the app falls back to the local parser.
+  // Nova chat always goes to the network; offline the app falls back to the local parser.
   if (url.pathname.startsWith('/api/')) return;
 
   if (req.mode === 'navigate') {
