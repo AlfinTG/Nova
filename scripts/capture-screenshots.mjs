@@ -164,6 +164,8 @@ await shot('today-laptop-ocean', true);
 await page.setViewportSize({ width: 390, height: 844 });
 await page.reload({ waitUntil: 'domcontentloaded', timeout: 60000 });
 await page.waitForSelector('.screen-title', { timeout: 30000 });
+// The phone shots start in the default theme, so switch back from the ocean theme used above.
+await pickTheme('Lavender Dark');
 await page.waitForTimeout(500);
 await shot('today-phone-lavender', false);
 await nav('Study');
