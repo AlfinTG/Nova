@@ -32,7 +32,7 @@ export type Slot = { id: string; day: number; start: string; end: string; subjec
 export type StudySession = { id: string; date: string; subject: string; minutes: number };
 export type Attendance = { attended: number; missed: number };
 export type Bubble = { id: string; label: string; x: number; y: number };
-export type ChatMsg = { role: 'user' | 'buffy'; text: string; at: number };
+export type ChatMsg = { role: 'user' | 'nova'; text: string; at: number };
 
 export type Profile = {
   id: string;

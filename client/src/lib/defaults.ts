@@ -112,6 +112,9 @@ export function hydrateProfile(raw: unknown): Profile | null {
     areaGoals,
     bubbles: list<Bubble>(r.bubbles).length ? list<Bubble>(r.bubbles).filter((b) => b && typeof b === 'object' && typeof b.id === 'string') : base.bubbles,
     slipDates: list<string>(r.slipDates).filter((x) => typeof x === 'string'),
-    chat: list<ChatMsg>(r.chat).filter((c) => c && typeof c === 'object' && typeof c.text === 'string'),
+    // Older profiles may use the assistant's old role name; map every non user message to "nova".
+    chat: list<ChatMsg>(r.chat)
+      .filter((c) => c && typeof c === 'object' && typeof c.text === 'string')
+      .map((c) => ({ ...c, role: (c as { role?: unknown }).role === 'user' ? ('user' as const) : ('nova' as const) })),
   };
 }
