@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+.vite/
+coverage/
+
+# Generated at build time (see scripts/fetch-fonts.mjs and scripts/make-icons.mjs)
+client/public/fonts/
+client/public/icons/
