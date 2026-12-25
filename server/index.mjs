@@ -1,10 +1,10 @@
-// Nova server: serves the built client and proxies Buffy's model call.
+// Nova server: serves the built client and proxies the assistant's model call.
 // Env vars (names only): GEMINI_API_KEY (optional), GEMINI_MODEL (optional), PORT (optional).
 import express from 'express';
 import path from 'node:path';
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { buildBody, parseModelReply } from './buffy-core.mjs';
+import { buildBody, parseModelReply } from './nova-core.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.join(here, '..');
@@ -53,14 +53,14 @@ app.get('/api/health', (_req, res) => {
   res.json({ ok: true });
 });
 
-app.post('/api/buffy', async (req, res) => {
+app.post('/api/nova', async (req, res) => {
   const message = typeof req.body?.message === 'string' ? req.body.message.trim().slice(0, 800) : '';
   if (!message) {
     res.status(400).json({ fallback: true });
     return;
   }
   const result = await askModel(message, req.body?.state, req.body?.history);
-  // When the model is not available the client uses its local Buffy parser.
+  // When the model is not available the client uses its local Nova parser.
   if (!result) {
     res.json({ fallback: true });
     return;
@@ -70,7 +70,10 @@ app.post('/api/buffy', async (req, res) => {
 
 const dist = path.join(root, 'client', 'dist');
 if (fs.existsSync(dist)) {
-  app.use('/assets', express.static(path.join(dist, 'assets'), { immutable: true, maxAge: '1y' }));
+  app.use(
+    '/assets',
+    express.static(path.join(dist, 'assets'), { immutable: true, maxAge: '1y' }),
+  );
   app.use(express.static(dist, { index: false, maxAge: '1h' }));
   app.get('*', (req, res, next) => {
     if (req.path.startsWith('/api/')) return next();
@@ -80,5 +83,5 @@ if (fs.existsSync(dist)) {
 }
 
 app.listen(PORT, '0.0.0.0', () => {
-  console.log(`Nova server on http://localhost:${PORT} (Buffy live model: ${API_KEY ? 'on' : 'off, using local parser'})`);
+  console.log(`Nova server on http://localhost:${PORT} (live model: ${API_KEY ? 'on' : 'off, using local parser'})`);
 });

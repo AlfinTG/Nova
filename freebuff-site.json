@@ -3,7 +3,7 @@
   "compatibilityDate": "2026-12-01",
   "modules": [
     { "name": "worker.mjs", "type": "esm", "path": "server/worker.mjs" },
-    { "name": "buffy-core.mjs", "type": "esm", "path": "server/buffy-core.mjs" }
+    { "name": "nova-core.mjs", "type": "esm", "path": "server/nova-core.mjs" }
   ],
   "assetsDirectory": "client/dist",
   "spa": true

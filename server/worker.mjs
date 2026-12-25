@@ -1,7 +1,7 @@
-// Nova edge worker: serves the built client as static assets and proxies /api/buffy.
+// Nova edge worker: serves the built client as static assets and proxies /api/nova.
 // Secrets (names only): GEMINI_API_KEY (optional), GEMINI_MODEL (optional).
 // Without a key it answers {"fallback":true} and the client uses its local parser.
-import { buildBody, parseModelReply } from './buffy-core.mjs';
+import { buildBody, parseModelReply } from './nova-core.mjs';
 
 const json = (data, status = 200) =>
   new Response(JSON.stringify(data), {
@@ -35,7 +35,7 @@ export default {
 
     if (url.pathname === '/api/health') return json({ ok: true });
 
-    if (url.pathname === '/api/buffy') {
+    if (url.pathname === '/api/nova') {
       if (request.method !== 'POST') return json({ fallback: true }, 405);
       let body = {};
       try {

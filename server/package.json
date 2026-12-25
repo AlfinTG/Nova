@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Nova static host and Buffy proxy",
+  "description": "Nova static host and assistant proxy",
   "main": "index.mjs",
   "scripts": {
     "start": "node index.mjs"
