@@ -25,24 +25,20 @@ jobs:
         id: capture
         continue-on-error: true
         run: |
-          node scripts/capture-screenshots.mjs > capture.log 2>&1
+          mkdir -p docs/screenshots
+          set +e
+          node scripts/capture-screenshots.mjs > docs/screenshots/last-run.log 2>&1
           code=$?
-          cat capture.log
+          tail -n 40 docs/screenshots/last-run.log
+          if [ "$code" -eq 0 ]; then rm -f docs/screenshots/last-run.log; fi
           exit $code
       - name: Commit screenshots
-        if: steps.capture.outcome == 'success'
+        if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add docs/screenshots
           git diff --cached --quiet || (git commit -m "Update screenshots from the live app" && git push)
-      - name: Record capture log on failure
+      - name: Check capture result
         if: steps.capture.outcome != 'success'
-        run: |
-          mkdir -p docs/screenshots
-          tail -n 60 capture.log > docs/screenshots/last-run.log
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/screenshots/last-run.log
-          git commit -m "Record screenshot capture failure" || true
-          git push
+        run: exit 1
