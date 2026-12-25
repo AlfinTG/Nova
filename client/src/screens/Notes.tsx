@@ -45,7 +45,7 @@ export default function Notes() {
             <div className="note-text">{highlight(text, q)}</div>
           </div>
         ))}
-        {entries.length === 0 && <Empty>No notes yet. Write one line in Today before bed, or tell Buffy "note: today I finally started."</Empty>}
+        {entries.length === 0 && <Empty>No notes yet. Write one line in Today before bed, or tell Nova "note: today I finally started."</Empty>}
         {entries.length > 0 && shown.length === 0 && <Empty>Nothing matches "{q}". Try another word.</Empty>}
       </Card>
     </>

@@ -75,7 +75,7 @@ export default function Me() {
           <div style={{ marginTop: 22 }}>
             <div className="card-head">
               <h2 className="card-title">Profiles</h2>
-              <div className="card-note">Sharing a laptop? Each profile keeps its own data and Buffy chat.</div>
+              <div className="card-note">Sharing a laptop? Each profile keeps its own data and Nova chat.</div>
             </div>
             <div className="chips">
               <button className="chip-btn on" aria-current="true">
@@ -163,11 +163,11 @@ export default function Me() {
           <p className="me-line mt">Everything you add stays in this browser on this device. Nova has no account and no server that stores your data. Export a backup before you clear your browser.</p>
         </Card>
 
-        <Card className="c6" title="About Buffy">
+        <Card className="c6" title="About Nova">
           <p className="me-line" style={{ fontSize: 14, color: 'var(--text)' }}>
-            Buffy is a local copy of Alfin's assistant; the full Buffy lives in Freebuff.
+            Your data stays on this device. The assistant runs on a small private server and never shows your data to anyone.
           </p>
-          <p className="me-line mt">Buffy reads your day and changes the app for you: water, sleep, habits, goals, study, exams, notes, your wheel and your theme. Just talk in plain words.</p>
+          <p className="me-line mt">Nova reads your day and changes the app for you: water, sleep, habits, goals, study, exams, notes, your wheel and your theme. Just talk in plain words.</p>
         </Card>
       </div>
     </>

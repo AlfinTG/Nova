@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useStore } from '../lib/store';
-import { askBuffy } from '../lib/buffy';
+import { askNova } from '../lib/nova';
 
 const SUGGESTIONS = ['drank 3 glasses of water', 'plan my evening', 'what are my deadlines this week', 'switch to ocean theme', 'add habit jog 15 min', 'what is my weakest area'];
 
-export default function BuffyDock() {
+export default function NovaDock() {
   const { profile: p, dispatch, dispatchMany } = useStore();
   const [open, setOpen] = useState(false);
   const [text, setText] = useState('');
@@ -40,9 +40,9 @@ export default function BuffyDock() {
     setText('');
     dispatch({ type: 'chat.push', msg: { role: 'user', text: message, at: Date.now() } });
     setBusy(true);
-    const res = await askBuffy(snapshot, message);
+    const res = await askNova(snapshot, message);
     if (res.actions.length) dispatchMany(res.actions);
-    dispatch({ type: 'chat.push', msg: { role: 'buffy', text: res.reply, at: Date.now() } });
+    dispatch({ type: 'chat.push', msg: { role: 'nova', text: res.reply, at: Date.now() } });
     setBusy(false);
   };
 
@@ -54,10 +54,10 @@ export default function BuffyDock() {
   return (
     <>
       {!open && (
-        <button className="dock" onClick={() => setOpen(true)} aria-label="Open Buffy, your assistant">
+        <button className="dock" onClick={() => setOpen(true)} aria-label="Open Nova, your assistant">
           <span className="orb" aria-hidden="true" />
           <span className="dock-text">
-            <span className="dock-name">Buffy</span>
+            <span className="dock-name">Nova</span>
             <span className="dock-sub">Talk to your assistant</span>
           </span>
         </button>
@@ -66,14 +66,14 @@ export default function BuffyDock() {
       {open && (
         <>
           <div className="chat-backdrop" onClick={() => setOpen(false)} />
-          <aside className="chat" role="dialog" aria-modal="true" aria-label="Buffy chat">
+          <aside className="chat" role="dialog" aria-modal="true" aria-label="Nova chat">
             <div className="chat-head">
               <span className="orb sm" aria-hidden="true" />
               <div>
-                <div className="chat-title">Buffy</div>
+                <div className="chat-title">Nova</div>
                 <div className="chat-sub">Your partner for the year</div>
               </div>
-              <button className="chat-close" onClick={() => setOpen(false)} aria-label="Close Buffy chat">
+              <button className="chat-close" onClick={() => setOpen(false)} aria-label="Close Nova chat">
                 ×
               </button>
             </div>
@@ -89,7 +89,7 @@ export default function BuffyDock() {
                   {m.text}
                 </div>
               ))}
-              {busy && <div className="typing">Buffy is thinking</div>}
+              {busy && <div className="typing">Nova is thinking</div>}
             </div>
 
             {messages.length < 3 && (
@@ -103,7 +103,7 @@ export default function BuffyDock() {
             )}
 
             <form className="chat-form" onSubmit={onSubmit}>
-              <input ref={inputRef} className="field" placeholder="Say something to Buffy" aria-label="Message Buffy" value={text} onChange={(e) => setText(e.target.value)} maxLength={500} />
+              <input ref={inputRef} className="field" placeholder="Say something to Nova" aria-label="Message Nova" value={text} onChange={(e) => setText(e.target.value)} maxLength={500} />
               <button className="btn primary" type="submit" disabled={busy || !text.trim()}>
                 Send
               </button>

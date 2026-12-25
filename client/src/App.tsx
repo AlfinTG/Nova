@@ -8,7 +8,7 @@ import Year from './screens/Year';
 import MapScreen from './screens/MapScreen';
 import Notes from './screens/Notes';
 import Me from './screens/Me';
-import BuffyDock from './components/BuffyDock';
+import NovaDock from './components/NovaDock';
 
 type TabId = 'today' | 'study' | 'year' | 'map' | 'notes' | 'me';
 const TABS: { id: TabId; label: string }[] = [
@@ -93,7 +93,7 @@ export default function App() {
           </div>
         </nav>
 
-        <BuffyDock />
+        <NovaDock />
       </div>
     </>
   );

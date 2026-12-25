@@ -85,7 +85,7 @@ export default function Year() {
                   </button>
                 </div>
               ))}
-              {!p.goals.length && <Empty>No goals yet. Try one clear goal for the month. You can also tell Buffy: "set a goal to finish GATE maths by March".</Empty>}
+              {!p.goals.length && <Empty>No goals yet. Try one clear goal for the month. You can also tell Nova: "set a goal to finish GATE maths by March".</Empty>}
             </div>
             <div className="form-row mt">
               <input className="field" placeholder="Add a goal" aria-label="New goal" value={newGoal} onChange={(e) => setNewGoal(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && addGoal()} />

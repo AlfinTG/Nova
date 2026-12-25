@@ -17,9 +17,9 @@ export default function Setup() {
       <form className="setup-card" onSubmit={submit}>
         <span className="orb" aria-hidden="true" />
         <h1 className="setup-title">A calm home for your year.</h1>
-        <p className="setup-sub">Habits, study, health, notes and Buffy, your personal assistant. Set up takes about 30 seconds. Everything stays on this device.</p>
+        <p className="setup-sub">Habits, study, health, notes and Nova, your personal assistant. Set up takes about 30 seconds. Everything stays on this device.</p>
         <label className="setup-label" htmlFor="setup-name">
-          What should Buffy call you?
+          What should Nova call you?
         </label>
         <input id="setup-name" className="field" placeholder="Your name" value={name} maxLength={40} autoComplete="given-name" autoFocus onChange={(e) => setName(e.target.value)} />
         <label className="setup-label" htmlFor="setup-goal">
