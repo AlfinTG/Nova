@@ -1,18 +1,18 @@
 # Nova
 
-**A calm home for your year.** Nova is a free, open source student growth app with **Buffy**, a personal assistant that runs the app for you.
+**A calm home for your year.** Nova is a free, open source student growth app. Its assistant is called Nova too: talk in plain words and Nova runs the app for you.
 
-Open it on a laptop or phone, set up in 30 seconds, and get one quiet place for habits, goals, study, health, notes and Buffy. No login. No ads. Your data stays on your device.
+Open it on a laptop or phone, set up in 30 seconds, and get one quiet place for habits, goals, study, health, notes and Nova. No login. No ads. Your data stays on your device.
 
 **Live app:** https://nova-4bcp1b.freebuff.site
 
 Built by [Alfin Tom George](https://github.com/AlfinTG), a second year B.Tech CSE student in Indore, India. Free for every student. MIT licence.
 
-## What Buffy can do
+## What Nova can do
 
-Buffy is the heart of Nova. Students talk in plain words and Buffy does the work through the same action layer the buttons use.
+Nova is the heart of the app. Students talk in plain words and Nova does the work through the same action layer the buttons use.
 
-| Say this to Buffy | What happens |
+| Say this to Nova | What happens |
 | --- | --- |
 | `drank 3 glasses of water` | Water goes up by 3 glasses (out of 8) |
 | `slept 6 hours` | Sleep is logged for last night |
@@ -21,15 +21,15 @@ Buffy is the heart of Nova. Students talk in plain words and Buffy does the work
 | `my mood is 7` | Mood is logged on the daily check in |
 | `set a goal to finish GATE maths by March` | A goal is added with a due date |
 | `switch to ocean theme` | The whole app switches to Midnight Ocean |
-| `what are my deadlines this week` | Buffy lists what is due in the next 7 days |
-| `plan my evening` | Buffy builds a short plan from your real day |
+| `what are my deadlines this week` | Nova lists what is due in the next 7 days |
+| `plan my evening` | Nova builds a short plan from your real day |
 | `add exam DBMS on 12 Jan` | The exam is added to Study with a countdown |
 | `log study 2 hours DSA` | A study session is logged and the weekly chart updates |
-| `what is my weakest area` | Buffy reads your Life Wheel and names the lowest area |
+| `what is my weakest area` | Nova reads your Life Wheel and names the lowest area |
 
-Buffy can also change your name, main goal, year word, theme, water, sleep, steps, mood, reading, journal line, study sessions, exams, assignments, attendance, timetable, life wheel, area goals and focus map bubbles. Chat history is kept per profile on your device.
+Nova can also change your name, main goal, year word, theme, water, sleep, steps, mood, reading, journal line, study sessions, exams, assignments, attendance, timetable, life wheel, area goals and focus map bubbles. Chat history is kept per profile on your device.
 
-**How Buffy thinks.** The browser only talks to its own origin (`/api/buffy`). The server proxy holds the key in `GEMINI_API_KEY` (and an optional `GEMINI_MODEL`), so no key, model name or provider name ever reaches the browser or the UI. If the key is missing, the server is offline or the call fails, Buffy falls back to a solid built in command parser in `client/src/lib/buffyLocal.ts` and the app keeps working.
+**How Nova answers.** The browser only talks to its own origin (`/api/nova`). The server proxy holds the key in `GEMINI_API_KEY` (and an optional `GEMINI_MODEL`), so no key, model name or provider name ever reaches the browser or the UI. If the key is missing, the server is offline or the call fails, Nova falls back to a solid built in command parser in `client/src/lib/novaLocal.ts` and the app keeps working.
 
 ## Screenshots
 
@@ -45,7 +45,7 @@ All screenshots use sample data and show the live app.
 | --- | --- |
 | ![Study](docs/screenshots/study-laptop-lavender.webp) | ![Year](docs/screenshots/year-laptop-lavender.webp) |
 
-![Buffy chat](docs/screenshots/buffy-chat-laptop.webp)
+![Nova chat](docs/screenshots/nova-chat-laptop.webp)
 
 ### Phone
 
@@ -53,9 +53,9 @@ All screenshots use sample data and show the live app.
 | --- | --- | --- |
 | ![Today phone](docs/screenshots/today-phone-lavender.webp) | ![Today phone ocean](docs/screenshots/today-phone-ocean.webp) | ![Study phone](docs/screenshots/study-phone-lavender.webp) |
 
-| Your year | Buffy chat |
+| Your year | Nova chat |
 | --- | --- |
-| ![Year phone](docs/screenshots/year-phone-lavender.webp) | ![Buffy chat phone](docs/screenshots/buffy-chat-phone.webp) |
+| ![Year phone](docs/screenshots/year-phone-lavender.webp) | ![Nova chat phone](docs/screenshots/nova-chat-phone.webp) |
 
 ## What is inside
 
@@ -75,7 +75,7 @@ Needs Node 20 or newer.
 ```bash
 npm install
 npm run build      # downloads fonts, makes icons, builds the client
-npm start          # serves the app and Buffy proxy on http://localhost:8787
+npm start          # serves the app and Nova proxy on http://localhost:8787
 ```
 
 Open http://localhost:8787.
@@ -83,11 +83,11 @@ Open http://localhost:8787.
 For development with hot reload, use two terminals:
 
 ```bash
-npm run dev:server   # Buffy proxy on http://localhost:8787 (optional)
+npm run dev:server   # Nova proxy on http://localhost:8787 (optional)
 npm run dev:client   # Vite on http://localhost:5173, proxies /api to the server
 ```
 
-If you only run the client, Buffy still works with the local parser.
+If you only run the client, Nova still works with the local parser.
 
 ### Environment variables (names only)
 
@@ -95,7 +95,7 @@ Copy `.env.example` to `.env` for local runs. Never commit `.env` or any key.
 
 | Name | Needed | What it does |
 | --- | --- | --- |
-| `GEMINI_API_KEY` | No | Turns on the live Buffy model through the server proxy. Without it, the local parser answers. |
+| `GEMINI_API_KEY` | No | Turns on the live assistant through the server proxy. Without it, the local parser answers. |
 | `GEMINI_MODEL` | No | Optional model override. Defaults to `gemini-2.5-flash`. |
 | `PORT` | No | Port for the Node server. Defaults to `8787`. |
 
@@ -112,11 +112,11 @@ Make a free key at Google AI Studio for the live path. Never put a key in client
 3. Build command: `npm install && npm run build`. Start command: `npm start`.
 4. Optional: add `GEMINI_API_KEY` as a secret environment variable.
 
-The Express server in `server/index.mjs` serves `client/dist`, `/api/health` and `/api/buffy`, and falls back to `index.html` for app routes.
+The Express server in `server/index.mjs` serves `client/dist`, `/api/health` and `/api/nova`, and falls back to `index.html` for app routes.
 
-**Freebuff Site or Cloudflare Workers.** `freebuff-site.json` points at `server/worker.mjs` (static assets from `client/dist` plus `/api/buffy`) and `server/buffy-core.mjs`. Build the client first, add `GEMINI_API_KEY` as a secret, then deploy.
+**Freebuff Site or Cloudflare Workers.** `freebuff-site.json` points at `server/worker.mjs` (static assets from `client/dist` plus `/api/nova`) and `server/nova-core.mjs`. Build the client first, add `GEMINI_API_KEY` as a secret, then deploy.
 
-**Static only.** The `client/dist` folder is a complete static app. Host it anywhere. Buffy uses the local parser unless you also host the proxy.
+**Static only.** The `client/dist` folder is a complete static app. Host it anywhere. Nova uses the local parser unless you also host the proxy.
 
 ## Install on your phone and laptop
 
@@ -130,21 +130,21 @@ The Express server in `server/index.mjs` serves `client/dist`, `/api/health` and
 
 Send them the link: **https://nova-4bcp1b.freebuff.site**
 
-They need no account and no setup call. Each student's data stays on their own device. Two friends sharing one laptop can each tap **Me**, then **+ Add profile**, and keep separate data and separate Buffy chats.
+They need no account and no setup call. Each student's data stays on their own device. Two friends sharing one laptop can each tap **Me**, then **+ Add profile**, and keep separate data and separate Nova chats.
 
 ## Your data and privacy
 
-Everything lives in this browser's local storage. Nova has no accounts and no database. Export a JSON backup in **Me** before clearing your browser, and import it on another device to move.
+Everything lives in this browser's local storage. Nova has no accounts and no database. When you talk to Nova, a short summary of your day goes to the server only to answer that message. Nothing is stored there. Export a JSON backup in **Me** before clearing your browser, and import it on another device to move.
 
 ## Project layout
 
 ```
 client/            React, Vite, TypeScript app
-  src/lib/         action layer, local Buffy parser, store, export/import
+  src/lib/         action layer, local Nova parser, store, export/import
   src/screens/     Today, Study, Year, Map, Notes, Me, Setup
-  src/components/  shared UI and the floating Buffy dock and chat
+  src/components/  shared UI and the floating Nova dock and chat
   public/          manifest and service worker (fonts and icons are generated)
-server/            Express server, edge worker and the shared Buffy prompt
+server/            Express server, edge worker and the shared Nova prompt
 scripts/           icons, fonts, contrast check, screenshot capture
 docs/screenshots/  images used in this README
 .github/workflows/ refreshes screenshots from the live app
@@ -154,16 +154,16 @@ Checks: `npm run build` (type check and production build) and `npm run check:con
 
 ## Notes for developers
 
-- Buffy's model call goes through `/api/buffy` only. Keep provider names and keys out of the client.
-- Every app change goes through `client/src/lib/actions.ts`. Both UI buttons and Buffy call the same actions, so the app stays in sync.
-- The local parser in `client/src/lib/buffyLocal.ts` is the safe fallback. Add new phrases there first, then mirror them in the system prompt in `server/buffy-core.mjs`.
+- Nova's model call goes through `/api/nova` only. Keep provider names and keys out of the client.
+- Every app change goes through `client/src/lib/actions.ts`. Both UI buttons and Nova call the same actions, so the app stays in sync.
+- The local parser in `client/src/lib/novaLocal.ts` is the safe fallback. Add new phrases there first, then mirror them in the system prompt in `server/nova-core.mjs`.
 - The service worker (`client/public/sw.js`) caches the app shell and static assets. Bump `CACHE` when you change caching behaviour.
 - Screenshots are captured from the live app by `scripts/capture-screenshots.mjs`, run by the GitHub Action.
 
 ## Status
 
-- Production build, six themes, responsive layout, offline load, export and import, profiles, and the local Buffy parser were tested in a real browser on the live site.
-- The live AI path (`GEMINI_API_KEY`) needs a key on the host. It was not tested without a key, so the local parser is the tested path today.
+- Production build, six themes, responsive layout, offline load, export and import, profiles, and the local Nova parser were tested in a real browser on the live site.
+- The live AI path (`GEMINI_API_KEY`) needs a key on the host. It has not been tested with a key yet, so the local parser is the tested path today.
 
 ## Licence
 
