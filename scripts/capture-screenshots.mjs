@@ -96,9 +96,9 @@ async function seedDemo() {
 }
 
 async function pickTheme(themeName) {
-  await page.locator('.tab:has-text("Me"), .bnav:has-text("Me")').first().click();
+  await page.locator('.tab:has-text("Me"):visible, .bnav:has-text("Me"):visible').first().click();
   await page.locator(`.theme-tile:has-text("${themeName}")`).click();
-  await page.locator('.tab:has-text("Today"), .bnav:has-text("Today")').first().click();
+  await page.locator('.tab:has-text("Today"):visible, .bnav:has-text("Today"):visible').first().click();
   await page.waitForSelector('.screen-title');
   await page.waitForTimeout(400);
 }
@@ -125,7 +125,8 @@ async function shot(name, laptop) {
 }
 
 const nav = async (label) => {
-  await page.locator(`.tab:has-text("${label}"), .bnav:has-text("${label}")`).first().click();
+  // Desktop tabs and phone bottom nav both exist in the DOM; click whichever is visible.
+  await page.locator(`.tab:has-text("${label}"):visible, .bnav:has-text("${label}"):visible`).first().click();
   await page.waitForTimeout(350);
 };
 
