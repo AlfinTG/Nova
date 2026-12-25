@@ -1,0 +1,25 @@
+{
+  "name": "nova",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Nova is a free, open-source student growth app with Buffy, an AI assistant that runs the app.",
+  "license": "MIT",
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "scripts": {
+    "assets": "node scripts/fetch-fonts.mjs && node scripts/make-icons.mjs",
+    "build": "npm run assets && npm run build -w client",
+    "start": "node server/index.mjs",
+    "dev:client": "npm run dev -w client",
+    "dev:server": "node --watch server/index.mjs",
+    "check:contrast": "node scripts/check-contrast.mjs",
+    "icons": "node scripts/make-icons.mjs",
+    "fonts": "node scripts/fetch-fonts.mjs",
+    "screenshots": "node scripts/capture-screenshots.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
