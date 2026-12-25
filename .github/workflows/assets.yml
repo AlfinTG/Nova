@@ -22,10 +22,27 @@ jobs:
       - name: Install browser tools
         run: npm install --no-save playwright sharp && npx playwright install --with-deps chromium
       - name: Capture screenshots from the live app
-        run: node scripts/capture-screenshots.mjs
+        id: capture
+        continue-on-error: true
+        run: |
+          node scripts/capture-screenshots.mjs > capture.log 2>&1
+          code=$?
+          cat capture.log
+          exit $code
       - name: Commit screenshots
+        if: steps.capture.outcome == 'success'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add docs/screenshots
           git diff --cached --quiet || (git commit -m "Update screenshots from the live app" && git push)
+      - name: Record capture log on failure
+        if: steps.capture.outcome != 'success'
+        run: |
+          mkdir -p docs/screenshots
+          tail -n 60 capture.log > docs/screenshots/last-run.log
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/screenshots/last-run.log
+          git commit -m "Record screenshot capture failure" || true
+          git push
