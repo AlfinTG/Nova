@@ -106,10 +106,10 @@ async function pickTheme(themeName) {
 async function openChat(text) {
   await page.locator('.dock').click();
   await page.waitForSelector('.chat-form input');
-  const before = await page.locator('.msg.buffy').count();
+  const before = await page.locator('.msg.nova').count();
   await page.fill('.chat-form input', text);
   await page.press('.chat-form input', 'Enter');
-  await page.waitForFunction((b) => document.querySelectorAll('.msg.buffy').length > b && !document.querySelector('.typing'), before, { timeout: 15000 });
+  await page.waitForFunction((b) => document.querySelectorAll('.msg.nova').length > b && !document.querySelector('.typing'), before, { timeout: 15000 });
   await page.waitForTimeout(500);
 }
 
@@ -155,7 +155,7 @@ await shot('year-laptop-lavender', true);
 await nav('Today');
 await page.waitForSelector('.dock');
 await openChat('plan my evening');
-await shot('buffy-chat-laptop', true);
+await shot('nova-chat-laptop', true);
 await page.keyboard.press('Escape');
 await pickTheme('Midnight Ocean');
 await shot('today-laptop-ocean', true);
@@ -175,7 +175,7 @@ await shot('year-phone-lavender', false);
 await nav('Today');
 await page.waitForSelector('.dock');
 await openChat('what are my deadlines this week');
-await shot('buffy-chat-phone', false);
+await shot('nova-chat-phone', false);
 await page.keyboard.press('Escape');
 await page.locator('.bnav:has-text("Me")').click();
 await page.locator('.theme-tile:has-text("Midnight Ocean")').click();
