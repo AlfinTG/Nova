@@ -14,14 +14,19 @@ const outDir = join(root, 'docs', 'screenshots');
 mkdirSync(outDir, { recursive: true });
 const URL_ = process.env.SHOT_URL || 'https://nova-4bcp1b.freebuff.site';
 
+// The site keeps a live connection open for its edge analytics, so wait for the DOM
+// and then for app selectors instead of waiting for the network to go idle.
+const goto = (url) => page.goto(url, { waitUntil: 'domcontentloaded', timeout: 60000 });
+
 const browser = await chromium.launch();
 const context = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
 const page = await context.newPage();
 
 // Build a calm sample profile so the charts, heatmap and notes are not empty.
 async function seedDemo() {
-  await page.goto(URL_, { waitUntil: 'networkidle' });
-  await page.waitForSelector('.screen-title');
+  console.log('seeding sample data');
+  await goto(URL_);
+  await page.waitForSelector('.screen-title', { timeout: 30000 });
   await page.evaluate(() => {
     const s = JSON.parse(localStorage.getItem('nova.v1'));
     const p = s.profiles[s.active];
@@ -60,6 +65,7 @@ async function seedDemo() {
       if (i % 3 !== 0) p.journal[k] = notes[i % notes.length];
       if (i % 2 === 0) p.sessions.push({ id: 'seed' + i, date: k, subject: subjects[i % subjects.length], minutes: 25 + (i % 4) * 15 });
     }
+    // today
     p.days[key(today)] = { water: 5, sleep: 7.5, steps: 5700, habits: {} };
     p.habits.forEach((h, hi) => { if (hi < 2) p.days[key(today)].habits[h.id] = true; });
     p.checkins[key(today)] = { energy: 7, mood: 8, focus: 6, read: 6 };
@@ -84,8 +90,9 @@ async function seedDemo() {
     p.chat = [];
     localStorage.setItem('nova.v1', JSON.stringify(s));
   });
-  await page.reload({ waitUntil: 'networkidle' });
-  await page.waitForSelector('.screen-title');
+  await page.reload({ waitUntil: 'domcontentloaded', timeout: 60000 });
+  await page.waitForSelector('.screen-title', { timeout: 30000 });
+  console.log('sample data ready');
 }
 
 async function pickTheme(themeName) {
@@ -123,10 +130,12 @@ const nav = async (label) => {
 };
 
 // fresh profile
-await page.goto(URL_, { waitUntil: 'networkidle' });
+console.log('opening', URL_);
+await goto(URL_);
 await page.evaluate(() => localStorage.removeItem('nova.v1'));
-await page.reload({ waitUntil: 'networkidle' });
-await page.waitForSelector('#setup-name');
+await page.reload({ waitUntil: 'domcontentloaded', timeout: 60000 });
+await page.waitForSelector('#setup-name', { timeout: 30000 });
+console.log('setup screen ready');
 await page.fill('#setup-name', 'Aditi Sharma');
 await page.fill('#setup-goal', 'Finish second year with strong grades and build one real project');
 await page.click('button[type=submit]');
@@ -152,8 +161,8 @@ await shot('today-laptop-ocean', true);
 
 // ---------- phone ----------
 await page.setViewportSize({ width: 390, height: 844 });
-await page.reload({ waitUntil: 'networkidle' });
-await page.waitForSelector('.screen-title');
+await page.reload({ waitUntil: 'domcontentloaded', timeout: 60000 });
+await page.waitForSelector('.screen-title', { timeout: 30000 });
 await page.waitForTimeout(500);
 await shot('today-phone-lavender', false);
 await nav('Study');
