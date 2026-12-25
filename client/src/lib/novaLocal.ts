@@ -3,9 +3,9 @@ import { addDays, daysBetween, formatDay, formatFull, formatMinutes, keyOf, pars
 import { AREA_STEP, attendancePct, dayOf, habitDone, streaks, upcoming, weakestArea, weekStudy } from './actions';
 import { WATER_GOAL } from './defaults';
 
-export type BuffyResult = { reply: string; actions: Action[] };
+export type NovaResult = { reply: string; actions: Action[] };
 
-const result = (reply: string, actions: Action[] = []): BuffyResult => ({ reply, actions });
+const result = (reply: string, actions: Action[] = []): NovaResult => ({ reply, actions });
 const norm = (s: string) => s.toLowerCase().trim().replace(/\s+/g, ' ');
 const cap = (s: string) => (s ? (/^[A-Z0-9]+[A-Z0-9 .+-]*$/.test(s) && s.length <= 16 ? s : s.charAt(0).toUpperCase() + s.slice(1)) : s);
 const clean = (s: string) => s.replace(/^[\s,.:;-]+|[\s,.;:-]+$/g, '').replace(/\s+/g, ' ');
@@ -143,7 +143,7 @@ function to24(h: number, m: number, ampm?: string): string {
   let hh = h;
   if (ampm === 'pm' && hh < 12) hh += 12;
   if (ampm === 'am' && hh === 12) hh = 0;
-  if (!ampm && hh < 8) hh += 12;
+  if (!ampm && hh < 8) hh += 12; // "at 5" on a timetable usually means 5 pm
   return `${String(Math.min(23, hh)).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
 }
 
@@ -175,8 +175,8 @@ function eveningPlan(p: Profile, today: string, first: string): string {
   return `Here is a calm evening, ${first}. ${steps.join(' ')} Start with the smallest one.`;
 }
 
-/** The built-in Buffy: understands plain student language and changes the app through actions. */
-export function parseLocal(profile: Profile, raw: string, today = todayKey()): BuffyResult {
+/** The built-in Nova: understands plain student language and changes the app through actions. */
+export function parseLocal(profile: Profile, raw: string, today = todayKey()): NovaResult {
   const text = raw.trim();
   const t = norm(text);
   const p = profile;
@@ -495,7 +495,7 @@ export function parseLocal(profile: Profile, raw: string, today = todayKey()): B
   }
 
   // timetable: add class DBMS on Monday at 10 am
-  m = text.match(/^add\s+class\s+(.+?)\s+on\s+(monday|tuesday|wednesday|thursday|friday|saturday|sunday|mon|tue|tues|wed|thu|thur|thurs|fri|sat|sun)\s+at\s+(\d{1,2})(?::(\d{2}))?\s*(am|pm)?(?:\s*(?:to|-|until)\s+(\d{1,2})(?::(\d{2}))?\s*(am|pm)?)?/i);
+  m = text.match(/^add\s+class\s+(.+?)\s+on\s+(monday|tuesday|wednesday|thursday|friday|saturday|sunday|mon|tue|tues|wed|thu|thur|thurs|fri|sat|sun)\s+at\s+(\d{1,2})(?::(\d{2}))?\s*(am|pm)?(?:\s*(?:to|-|until)\s*(\d{1,2})(?::(\d{2}))?\s*(am|pm)?)?/i);
   if (m) {
     const subject = cap(clean(m[1]));
     const w = m[2].toLowerCase();
@@ -563,7 +563,7 @@ export function parseLocal(profile: Profile, raw: string, today = todayKey()): B
   );
 }
 
-function studyReply(p: Profile, today: string, subject: string, minutes: number, first: string): BuffyResult {
+function studyReply(p: Profile, today: string, subject: string, minutes: number, first: string): NovaResult {
   const week = weekStudy(p, today).reduce((s, x) => s + x.minutes, 0) + minutes;
   return result(`Logged ${formatMinutes(minutes)} of ${subject}. That is ${formatMinutes(week)} this week, ${first}.`, [
     { type: 'study.log', subject, minutes },

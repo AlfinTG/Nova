@@ -2,9 +2,9 @@ import type { Action, CheckField, Profile, ThemeId } from './types';
 import { AREAS, THEMES, WEEKDAYS } from './types';
 import { formatFull, formatMinutes, todayKey, weekdayMon } from './date';
 import { attendancePct, dayOf, habitDone, loggedDates, streaks, weakestArea, weekStudy } from './actions';
-import { parseLocal, type BuffyResult } from './buffyLocal';
+import { parseLocal, type NovaResult } from './novaLocal';
 
-/** A small, readable picture of the student for Buffy. Sent only to the same-origin proxy. */
+/** A small, readable picture of the student for Nova. Sent only to the same-origin proxy. */
 export function compactState(p: Profile) {
   const today = todayKey();
   const d = dayOf(p, today);
@@ -48,7 +48,7 @@ const dateStr = (v: unknown): string => {
   return /^\d{4}-\d{2}-\d{2}$/.test(x) ? x : '';
 };
 
-/** Keeps only well formed actions, so Buffy can never write junk into student data. */
+/** Keeps only well formed actions, so Nova can never write junk into student data. */
 export function sanitizeActions(raw: unknown): Action[] {
   if (!Array.isArray(raw)) return [];
   const out: Action[] = [];
@@ -172,23 +172,23 @@ export function sanitizeActions(raw: unknown): Action[] {
 }
 
 /**
- * Ask Buffy. The browser only calls its own origin (/api/buffy); the key never
+ * Ask Nova. The browser only calls its own origin (/api/nova); the key never
  * reaches the client. If the server has no key, is offline, or fails, the local
  * parser answers with the same actions.
  */
-export async function askBuffy(profile: Profile, message: string): Promise<BuffyResult> {
+export async function askNova(profile: Profile, message: string): Promise<NovaResult> {
   const local = parseLocal(profile, message);
   try {
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), 9000);
-    const res = await fetch('/api/buffy', {
+    const res = await fetch('/api/nova', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       signal: ctrl.signal,
       body: JSON.stringify({
         message,
         state: compactState(profile),
-        history: profile.chat.slice(-8).map((m) => ({ role: m.role === 'buffy' ? 'model' : 'user', text: m.text })),
+        history: profile.chat.slice(-8).map((m) => ({ role: m.role === 'nova' ? 'model' : 'user', text: m.text })),
       }),
     });
     clearTimeout(timer);
