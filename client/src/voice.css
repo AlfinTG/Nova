@@ -1,0 +1,115 @@
+/* ---------- voice in the assistant panel ---------- */
+.chat-head-actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.chat-head-actions .chat-close {
+  margin-left: 0;
+}
+.msg-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 7px;
+  max-width: 90%;
+}
+.msg-row.user {
+  align-self: flex-end;
+  justify-content: flex-end;
+}
+.msg-row.nova {
+  align-self: flex-start;
+}
+.msg-row .msg {
+  max-width: 100%;
+}
+.speak {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--card-2);
+  color: var(--muted);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex: none;
+  margin-bottom: 2px;
+  transition: background 0.15s, color 0.15s;
+}
+.speak:hover {
+  color: var(--text);
+  background: var(--accent-soft);
+}
+.speak[aria-pressed='true'] {
+  color: var(--on-accent);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.chat-mute {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--card-2);
+  color: var(--muted);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex: none;
+  transition: background 0.15s, color 0.15s;
+}
+.chat-mute:hover {
+  color: var(--text);
+  background: var(--accent-soft);
+}
+.chat-mute[aria-pressed='true'] {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.chat-form .field {
+  flex: 1;
+  min-width: 0;
+}
+.mic {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--card-2);
+  color: var(--text);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex: none;
+  transition: background 0.15s, color 0.15s;
+}
+.mic:hover {
+  background: var(--accent-soft);
+}
+.mic.listening {
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--accent);
+  animation: mic-pulse 1.2s ease-in-out infinite;
+}
+@keyframes mic-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 var(--accent-soft);
+  }
+  50% {
+    box-shadow: 0 0 0 7px var(--accent-soft);
+  }
+}
+.mic:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.voice-note {
+  padding: 0 18px 10px;
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
