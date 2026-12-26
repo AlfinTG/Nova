@@ -65,6 +65,8 @@ All screenshots use sample data and show the live app.
 - **Map:** a draggable bubble map around "Your 2027 focus" (Exams, Hackathons, College, Projects, Health, Savings). Add, rename, remove and drag.
 - **Notes:** every one line a day, searchable.
 - **Me:** name, profile switch, themes, export and import JSON, reset, and a plain note about privacy.
+- **Motion:** tab switches use a quiet 0.3 second fade and sweep or clip reveal, one style per screen. Motion turns off when the device asks for reduced motion.
+- **Voice:** Nova works by voice as well as text. Tap the mic in the assistant panel, speak, and your words go into the input and send. Nova reads the reply aloud, each reply has a speaker button, and a mute toggle makes it text only. The spoken reply is the same text shown, with markdown marks removed. When the browser has no speech support, the mic is hidden with a short note and typing still works.
 - **Themes:** Lavender Dark (default), Midnight Ocean, Paper Light, Warm Stone, Forest, Ember. Every theme passes body text contrast at 4.5:1 or better (`npm run check:contrast`).
 - **PWA:** installs on Android home screen with its own icon, opens standalone, and the UI works offline after the first visit.
 
@@ -157,6 +159,7 @@ Checks: `npm run build` (type check and production build) and `npm run check:con
 - Nova's model call goes through `/api/nova` only. Keep provider names and keys out of the client.
 - Every app change goes through `client/src/lib/actions.ts`. Both UI buttons and Nova call the same actions, so the app stays in sync.
 - The local parser in `client/src/lib/novaLocal.ts` is the safe fallback. Add new phrases there first, then mirror them in the system prompt in `server/nova-core.mjs`.
+- Voice uses the browser's own speech recognition and speech synthesis through `client/src/lib/voice.ts`. Keep all spoken text plain by passing replies through `stripMarkdown`.
 - The service worker (`client/public/sw.js`) caches the app shell and static assets. Bump `CACHE` when you change caching behaviour.
 - Screenshots are captured from the live app by `scripts/capture-screenshots.mjs`, run by the GitHub Action.
 
