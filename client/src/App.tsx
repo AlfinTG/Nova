@@ -20,6 +20,16 @@ const TABS: { id: TabId; label: string }[] = [
   { id: 'me', label: 'Me' },
 ];
 
+// One quiet motion style per screen. Both are short and calm, made for daily use.
+const TAB_MOTION: Record<TabId, 'fade' | 'clip'> = {
+  today: 'fade',
+  study: 'clip',
+  year: 'fade',
+  map: 'clip',
+  notes: 'fade',
+  me: 'clip',
+};
+
 const THEME_COLOR: Record<ThemeId, string> = {
   lavender: '#0b0a13',
   ocean: '#05161f',
@@ -31,7 +41,9 @@ const THEME_COLOR: Record<ThemeId, string> = {
 
 export default function App() {
   const { profile: p } = useStore();
-  const [tab, setTab] = useState<TabId>('today');
+  const [view, setView] = useState<{ tab: TabId; n: number }>({ tab: 'today', n: 0 });
+  const tab = view.tab;
+  const setTab = (next: TabId) => setView((v) => (v.tab === next ? v : { tab: next, n: v.n + 1 }));
   const theme = p?.theme ?? 'lavender';
 
   useEffect(() => {
@@ -74,12 +86,15 @@ export default function App() {
         </header>
 
         <main className="main">
-          {tab === 'today' && <Today />}
-          {tab === 'study' && <Study />}
-          {tab === 'year' && <Year />}
-          {tab === 'map' && <MapScreen />}
-          {tab === 'notes' && <Notes />}
-          {tab === 'me' && <Me />}
+          <div key={view.n} className={`screen-stage motion-${TAB_MOTION[tab]}`}>
+            {tab === 'today' && <Today />}
+            {tab === 'study' && <Study />}
+            {tab === 'year' && <Year />}
+            {tab === 'map' && <MapScreen />}
+            {tab === 'notes' && <Notes />}
+            {tab === 'me' && <Me />}
+          </div>
+          {TAB_MOTION[tab] === 'fade' && <span key={`sweep-${view.n}`} className="sweep" aria-hidden="true" />}
         </main>
 
         <nav className="bottom-nav" aria-label="Sections">

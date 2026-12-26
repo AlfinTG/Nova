@@ -1,0 +1,70 @@
+/* ---------- tab to tab motion ---------- */
+/* One quiet style per screen. Both are short and calm, made for daily use. */
+.main {
+  position: relative;
+}
+
+/* Fade and sweep: the new screen fades in while a soft band of the page colour
+   sweeps across it. */
+.screen-stage.motion-fade {
+  animation: screen-fade 0.34s ease-out both;
+}
+@keyframes screen-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.sweep {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 4;
+}
+.sweep::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 0%, var(--bg) 36%, var(--bg-2) 50%, var(--bg) 64%, transparent 100%);
+  animation: screen-sweep 0.34s ease-in-out both;
+}
+@keyframes screen-sweep {
+  0% {
+    transform: translateX(-105%);
+    opacity: 0.92;
+  }
+  70% {
+    opacity: 0.92;
+  }
+  100% {
+    transform: translateX(105%);
+    opacity: 0;
+  }
+}
+
+/* Clip reveal: the new screen opens out of a small rounded box to full width. */
+.screen-stage.motion-clip {
+  animation: screen-clip 0.36s cubic-bezier(0.22, 0.8, 0.2, 1) both;
+}
+@keyframes screen-clip {
+  from {
+    clip-path: inset(7% 9% round 26px);
+    opacity: 0.35;
+  }
+  to {
+    clip-path: inset(0% 0% round 0px);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .screen-stage {
+    animation: none !important;
+  }
+  .sweep {
+    display: none;
+  }
+}

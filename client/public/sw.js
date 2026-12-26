@@ -1,5 +1,5 @@
 /* Nova service worker: caches the app shell and static assets for offline use. */
-const CACHE = 'nova-shell-v2';
+const CACHE = 'nova-shell-v3';
 const CORE = [
   '/',
   '/index.html',
